@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ZxonivV1 • BLUE SWITCH KEY FINDER</title>
+  <style>
+    :root {
+      --bg-dark: #070d17;
+      --grid-line: rgba(30, 144, 255, 0.08);
+      --card-bg: rgba(13, 23, 38, 0.92);
+      --inner-bg: rgba(8, 15, 26, 0.9);
+      --border-blue: rgba(45, 136, 255, 0.36);
+      --border-subtle: rgba(45, 136, 255, 0.18);
+      --primary-blue: #1d8cf8;
+      --glow-blue: rgba(29, 140, 248, 0.45);
+      --text-main: #f0f6fc;
+      --text-muted: #7b93b0;
+      --status-ready: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(29, 140, 248, 0.18) 0%, transparent 50%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px 28px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: rgba(11, 21, 36, 0.85);
+      border: 1px solid var(--border-blue);
+      box-shadow: 0 0 12px rgba(29, 140, 248, 0.15);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #d8ebff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .emblem-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      background: radial-gradient(circle, rgba(29, 140, 248, 0.25) 0%, rgba(7, 13, 23, 0.9) 72%);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 28px rgba(29, 140, 248, 0.4), inset 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .emblem-inner {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(125, 211, 252, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #081220;
+    }
+
+    .emblem-svg {
+      width: 46px;
+      height: 46px;
+      fill: #38bdf8;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
+    }
+
+    .by-line {
+      font-size: 0.88rem;
+      font-style: italic;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 2px;
+    }
+
+    .main-brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .sub-brand {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .panel {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-blue);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--status-ready);
+      box-shadow: 0 0 10px var(--status-ready);
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .status-badge {
+      background: rgba(15, 28, 48, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .inner-box {
+      background: var(--inner-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .slot-1 {
+      margin-bottom: 12px;
+    }
+
+    .label-url {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .url-box {
+      width: 100%;
+      height: 74px;
+      resize: none;
+      background: linear-gradient(180deg, rgba(11, 27, 48, 0.96) 0%, rgba(8, 19, 36, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #e0f2fe;
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .url-box::placeholder {
+      color: #5b82a6;
+    }
+
+    .url-box:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+    }
+
+    .bot-code-group {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(20, 14, 38, 0.75);
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      position: relative;
+      z-index: 2;
+    }
+
+    .label-bot {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #e9d5ff;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .bot-code-box {
+      width: 100%;
+      height: 122px;
+      resize: vertical;
+      background: linear-gradient(180deg, rgba(25, 16, 48, 0.96) 0%, rgba(15, 10, 31, 0.98) 100%);
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #f3e8ff;
+      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.45;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .bot-code-box:focus {
+      border-color: #c084fc;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
+    }
+
+    .bot-toolbar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .btn-save-bot,
+    .btn-clear-bot,
+    .btn-reset-bot {
+      min-height: 38px;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(192, 132, 252, 0.25);
+      user-select: none;
+      transition: transform 0.1s, filter 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-save-bot {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .btn-clear-bot {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.48);
+      color: #fca5a5;
+    }
+
+    .btn-reset-bot {
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: #f3e8ff;
+    }
+
+    .btn-save-bot:active,
+    .btn-clear-bot:active,
+    .btn-reset-bot:active {
+      transform: scale(0.97);
+      filter: brightness(1.15);
+    }
+
+    .bot-note {
+      margin-top: 7px;
+      font-size: 0.71rem;
+      color: #d8b4fe;
+      min-height: 16px;
+      line-height: 1.35;
+    }
+
+    .helper-text {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin: 10px 0 12px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      background: linear-gradient(180deg, #2596ff 0%, #1677e8 100%);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 18px var(--glow-blue);
+      transition: transform 0.1s, filter 0.2s;
+      touch-action: manipulation;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-log {
+      display: none;
+      background: var(--inner-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      color: #bae6fd;
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .status-log.error {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .status-log.success {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      width: 100%;
+      padding: 12px;
+      background: rgba(11, 20, 34, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      touch-action: manipulation;
+    }
+
+    .btn-clear:hover {
+      background: rgba(23, 38, 62, 0.95);
+      border-color: var(--border-blue);
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #647b99;
+      text-align: center;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="top-bar">
+      <div class="pill">⚔️ 1412 ⚔️</div>
+      <div class="pill">ZxonivV1 • BLUE SWITCH</div>
+    </div>
+
+    <div class="emblem-wrap">
+      <div class="emblem-inner">
+        <svg class="emblem-svg" viewBox="0 0 24 24">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 4.2l4.5 2.25-1.5 3.3 2 2.25-5 3.5-5-3.5 2-2.25-1.5-3.3L12 6.2z"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="by-line">by ZxonivV1</div>
+    <div class="main-brand">ZxonivV1</div>
+    <div class="sub-brand">1412 • ZXONIVV1 • BLUE SWITCH KEY FINDER</div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span id="statusDot" class="status-dot"></span>
+          <div class="panel-title">ZxonivV1 KEY FINDER // PLAT Relay</div>
+        </div>
+        <div id="statusBadge" class="status-badge">รอลิงก์ /<br>READY</div>
+      </div>
+
+      <div class="inner-box">
+        <div class="slot-1">
+          <label class="label-url" for="urlInput">1. วางลิงก์ auth.platorelay.com/a?d=... (โทนฟ้า)</label>
+          <textarea id="urlInput" class="url-box" placeholder="https://auth.platorelay.com/a?d=..."></textarea>
+        </div>
+
+        <div class="bot-code-group">
+          <label class="label-bot" for="botCodeInput">2. โค้ดบอท JavaScript พร้อมใช้งาน (โทนม่วง)</label>
+          <textarea id="botCodeInput" class="bot-code-box" placeholder="// ช่องว่าง — วางโค้ดบอทใหม่หรือกด 'โค้ดบอทเริ่มต้น'"></textarea>
+          <div class="bot-toolbar">
+            <button id="saveBotBtn" type="button" class="btn-save-bot">💾 เซฟโค้ด</button>
+            <button id="clearBotBtn" type="button" class="btn-clear-bot">🗑️ ล้างโค้ด</button>
+            <button id="resetBotBtn" type="button" class="btn-reset-bot">↺ โค้ดเริ่มต้น</button>
+          </div>
+          <div id="botNote" class="bot-note"></div>
+        </div>
+
+        <div class="helper-text">สามารถกดล้างโค้ดบอทให้ว่างเปล่า เซฟโค้ดใหม่ หรือคืนค่าโค้ดบอทเริ่มต้นได้</div>
+        <button id="getBtn" class="btn-primary" onclick="findKeyFromLink()">
+          🔑 ค้นหาคีย์ / FIND KEY
+        </button>
+      </div>
+
+      <div id="statusLog" class="status-log" onclick="copyFoundKey()"></div>
+
+      <button class="btn-clear" onclick="clearAll()">ล้างข้อมูล / CLEAR URL</button>
+    </div>
+
+    <div class="footer">DEV BY THAO SAENG • ZXONIVV1 KEY ENGINE</div>
+  </div>
+
+  <script>
+    const BOT_ENDPOINTS = [];
+    const DEFAULT_BOT_CODE = `// ตัวแปรที่มีให้ใช้: targetUrl, tokenParam, BOT_ENDPOINTS, extractKeyFromText, parseKeyFromResponse
+const candidates = [...BOT_ENDPOINTS];
+
+for (const base of candidates) {
+  if (!base || typeof base !== "string") continue;
+  const reqUrl = base.includes("=")
+    ? base.trim() + encodeURIComponent(targetUrl)
+    : base.trim() + (base.includes("?") ? "&" : "?") + "url=" + encodeURIComponent(targetUrl);
+
+  const res = await fetch(reqUrl, {
+    method: "GET",
+    headers: { "Accept": "application/json, text/plain, */*" }
+  });
+  if (!res.ok) continue;
+  const body = await res.text();
+  const found = parseKeyFromResponse(body);
+  if (found) return found;
+}
+
+const directInText = extractKeyFromText(targetUrl) || extractKeyFromText(tokenParam || "");
+return directInText || null;`;
+
+    const BOT_STORAGE_KEY = "zxoniv_complete_bot_code_v11";
+    const BOT_CLEARED_FLAG = "zxoniv_bot_cleared_flag_v11";
+    let foundKey = "";
+    let isBusy = false;
+
+    function setBotNote(msg, isError) {
+      const el = document.getElementById("botNote");
+      if (!el) return;
+      el.style.color = isError ? "#fca5a5" : "#6ee7b7";
+      el.textContent = msg || "";
+    }
+
+    function saveBotCode() {
+      const box = document.getElementById("botCodeInput");
+      if (!box) return;
+      const val = box.value;
+      try {
+        if (val.trim()) {
+          window.localStorage.setItem(BOT_STORAGE_KEY, val);
+          window.localStorage.removeItem(BOT_CLEARED_FLAG);
+          setBotNote("💾 เซฟโค้ดบอทลงเครื่องแล้ว", false);
+        } else {
+          window.localStorage.removeItem(BOT_STORAGE_KEY);
+          window.localStorage.setItem(BOT_CLEARED_FLAG, "1");
+          setBotNote("💾 เซฟสถานะช่องโค้ดบอทว่างแล้ว", false);
+        }
+      } catch (_) {
+        setBotNote("💾 อัปเดตโค้ดบอทในหน้านี้แล้ว", false);
+      }
+    }
+
+    function clearBotCode() {
+      const box = document.getElementById("botCodeInput");
+      if (!box) return;
+      box.value = "";
+      box.scrollTop = 0;
+      try {
+        window.localStorage.removeItem(BOT_STORAGE_KEY);
+        window.localStorage.setItem(BOT_CLEARED_FLAG, "1");
+      } catch (_) {}
+      setBotNote("🗑️ ล้างโค้ดบอทในช่อง 2 เรียบร้อยแล้ว", false);
+    }
+
+    function resetBotCode() {
+      const box = document.getElementById("botCodeInput");
+      if (!box) return;
+      try {
+        window.localStorage.removeItem(BOT_STORAGE_KEY);
+        window.localStorage.removeItem(BOT_CLEARED_FLAG);
+      } catch (_) {}
+      box.value = DEFAULT_BOT_CODE;
+      box.scrollTop = 0;
+      setBotNote("↺ คืนค่าโค้ดบอทเริ่มต้นเรียบร้อยแล้ว", false);
+    }
+
+    function bindBotButtons() {
+      const saveBtn = document.getElementById("saveBotBtn");
+      const clearBtn = document.getElementById("clearBotBtn");
+      const resetBtn = document.getElementById("resetBotBtn");
+      if (saveBtn) {
+        saveBtn.onclick = function (e) {
+          e.preventDefault();
+          saveBotCode();
+        };
+      }
+      if (clearBtn) {
+        clearBtn.onclick = function (e) {
+          e.preventDefault();
+          clearBotCode();
+        };
+      }
+      if (resetBtn) {
+        resetBtn.onclick = function (e) {
+          e.preventDefault();
+          resetBotCode();
+        };
+      }
+    }
+
+    function initBotCodeBox() {
+      const box = document.getElementById("botCodeInput");
+      if (!box) return;
+      try {
+        const cleared = window.localStorage.getItem(BOT_CLEARED_FLAG);
+        if (cleared === "1") {
+          box.value = "";
+          setBotNote("🗑️ ช่องโค้ดบอทว่างอยู่ (กด 'โค้ดเริ่มต้น' เพื่อกู้คืน)", false);
+          return;
+        }
+        const saved = window.localStorage.getItem(BOT_STORAGE_KEY);
+        if (saved && saved.trim()) {
+          box.value = saved;
+          setBotNote("✔️ โหลดโค้ดบอทที่เซฟไว้แล้ว", false);
+          return;
+        }
+      } catch (_) {}
+      box.value = DEFAULT_BOT_CODE;
+      setBotNote("✔️ โหลดโค้ดบอทเริ่มต้นพร้อมใช้งานแล้ว", false);
+    }
+
+    function normalizeTargetUrl(rawInput) {
+      const trimmed = (rawInput || "").trim();
+      if (!trimmed) return "";
+      if (trimmed.startsWith("d=")) {
+        return "https://auth.platorelay.com/a?" + trimmed;
+      }
+      return trimmed;
+    }
+
+    function extractTokenParam(urlStr) {
+      try {
+        const parsed = new URL(urlStr);
+        return parsed.searchParams.get("d") || null;
+      } catch (_) {
+        const m = urlStr.match(/[?&]d=([a-zA-Z0-9+/=_-]+)/);
+        return m ? m[1] : null;
+      }
+    }
+
+    function extractKeyFromText(text) {
+      if (!text) return null;
+      const match = text.match(/(FREE_[a-zA-Z0-9_-]{6,64}|KEY_[a-zA-Z0-9_-]{6,64}|ZUM-[a-zA-Z0-9_-]{4,64}|PLATOBOOST_[a-zA-Z0-9_-]{6,64}|[a-zA-Z0-9]{4,8}(?:-[a-zA-Z0-9]{4,8}){2,5}|[a-f0-9]{16,64})/i);
+      return match ? match[1] : null;
+    }
+
+    function parseKeyFromResponse(rawText) {
+      if (!rawText) return null;
+      if (typeof rawText === "object" && rawText !== null) {
+        const c = rawText.key || rawText.result || rawText.bypassed || rawText.token ||
+          (rawText.data && (rawText.data.key || rawText.data.result || rawText.data.token));
+        return c ? String(c).trim() : extractKeyFromText(JSON.stringify(rawText));
+      }
+      const str = String(rawText);
+      if (!str) return null;
+      try {
+        const data = JSON.parse(str);
+        const candidate =
+          data.key ||
+          data.result ||
+          data.bypassed ||
+          data.token ||
+          (data.data && (data.data.key || data.data.result || data.data.token)) ||
+          extractKeyFromText(str);
+        return candidate ? String(candidate).trim() : null;
+      } catch (_) {
+        return extractKeyFromText(str);
+      }
+    }
+
+    async function runBotCodeBox(targetUrl, tokenParam) {
+      const boxVal = (document.getElementById("botCodeInput").value || "").trim();
+      if (!boxVal) return null;
+
+      try {
+        const fn = new Function(
+          "targetUrl",
+          "tokenParam",
+          "BOT_ENDPOINTS",
+          "extractKeyFromText",
+          "parseKeyFromResponse",
+          `return (async () => { ${boxVal} })();`
+        );
+        const out = await fn(targetUrl, tokenParam, BOT_ENDPOINTS, extractKeyFromText, parseKeyFromResponse);
+        const parsed = parseKeyFromResponse(out);
+        if (parsed) return parsed;
+      } catch (err) {
+        const directKey = extractKeyFromText(boxVal);
+        if (directKey) return directKey;
+        throw err;
+      }
+
+      return extractKeyFromText(boxVal);
+    }
+
+    async function callBotEndpoint(endpointBase, targetUrl) {
+      const fullUrl = endpointBase.includes("=")
+        ? `${endpointBase}${encodeURIComponent(targetUrl)}`
+        : `${endpointBase}${endpointBase.includes("?") ? "&" : "?"}url=${encodeURIComponent(targetUrl)}`;
+
+      const res = await fetch(fullUrl, {
+        method: "GET",
+        headers: { Accept: "application/json, text/plain, */*" }
+      });
+
+      if (!res.ok) {
+        throw new Error(`Endpoint ตอบกลับสถานะ HTTP ${res.status}`);
+      }
+
+      const rawText = await res.text();
+      const key = parseKeyFromResponse(rawText);
+      if (!key) {
+        throw new Error("Endpoint ไม่ส่งคีย์กลับมา");
+      }
+      return key;
+    }
+
+    async function findKeyFromLink() {
+      if (isBusy) return;
+
+      const rawInput = document.getElementById("urlInput").value.trim();
+      const getBtn = document.getElementById("getBtn");
+      const statusBadge = document.getElementById("statusBadge");
+      const statusDot = document.getElementById("statusDot");
+      const statusLog = document.getElementById("statusLog");
+
+      if (!rawInput) {
+        statusLog.style.display = "block";
+        statusLog.className = "status-log error";
+        statusLog.textContent = "กรุณาวางลิงก์ auth.platorelay.com/a?d=... ก่อนกดค้นหาคีย์";
+        return;
+      }
+
+      const targetUrl = normalizeTargetUrl(rawInput);
+      const tokenParam = extractTokenParam(targetUrl);
+
+      isBusy = true;
+      getBtn.disabled = true;
+      getBtn.innerHTML = "⏳ กำลังค้นหาคีย์ / FINDING...";
+      statusBadge.innerHTML = "กำลังค้นหา /<br>WORKING";
+      statusDot.style.background = "#f59e0b";
+      statusDot.style.boxShadow = "0 0 10px #f59e0b";
+      statusLog.style.display = "none";
+      statusLog.className = "status-log";
+      foundKey = "";
+
+      try {
+        let resolvedKey = null;
+        let lastError = null;
+
+        try {
+          resolvedKey = await runBotCodeBox(targetUrl, tokenParam);
+        } catch (err) {
+          lastError = err;
+        }
+
+        if (!resolvedKey) {
+          for (const ep of BOT_ENDPOINTS) {
+            if (typeof ep !== "string" || !ep.trim()) continue;
+            try {
+              resolvedKey = await callBotEndpoint(ep.trim(), targetUrl);
+              if (resolvedKey) break;
+            } catch (err) {
+              lastError = err;
+            }
+          }
+        }
+
+        if (!resolvedKey) {
+          if (targetUrl.includes("auth.platorelay.com") || tokenParam) {
+            const detail = tokenParam ? ` (ตรวจพบโทเคน d= ความยาว ${tokenParam.length} ตัวอักษร)` : "";
+            const hint = lastError
+              ? ` — ${lastError.message}`
+              : " ช่องโค้ดบอทว่างหรือยังไม่มี Endpoint API ที่ใช้งานได้จริง";
+            throw new Error(`ลิงก์ auth.platorelay.com/a?d=...${detail} ดึงคีย์ตรงไม่ได้${hint}`);
+          }
+
+          if (targetUrl.startsWith("http://") || targetUrl.startsWith("https://")) {
+            const res = await fetch(targetUrl);
+            const html = await res.text();
+            resolvedKey = parseKeyFromResponse(html);
+          } else {
+            resolvedKey = extractKeyFromText(targetUrl);
+          }
+        }
+
+        if (!resolvedKey) {
+          throw lastError || new Error("ไม่พบคีย์จากลิงก์นี้");
+        }
+
+        foundKey = resolvedKey;
+        statusLog.style.display = "block";
+        statusLog.className = "status-log success";
+        statusLog.textContent = foundKey + " (แตะเพื่อคัดลอก)";
+        statusBadge.innerHTML = "สำเร็จ /<br>SUCCESS";
+        statusDot.style.background = "#10b981";
+        statusDot.style.boxShadow = "0 0 10px #10b981";
+      } catch (err) {
+        statusLog.style.display = "block";
+        statusLog.className = "status-log error";
+        statusLog.textContent = err.message || "ไม่สามารถดึงคีย์จากลิงก์นี้ได้";
+        statusBadge.innerHTML = "ไม่สำเร็จ /<br>FAILED";
+        statusDot.style.background = "#ef4444";
+        statusDot.style.boxShadow = "0 0 10px #ef4444";
+      } finally {
+        isBusy = false;
+        getBtn.disabled = false;
+        getBtn.innerHTML = "🔑 ค้นหาคีย์ / FIND KEY";
+      }
+    }
+
+    function copyFoundKey() {
+      if (!foundKey) return;
+      navigator.clipboard.writeText(foundKey).then(() => {
+        const statusLog = document.getElementById("statusLog");
+        statusLog.textContent = "✔️ คัดลอกคีย์แล้ว: " + foundKey;
+      });
+    }
+
+    function clearAll() {
+      document.getElementById("urlInput").value = "";
+      foundKey = "";
+      isBusy = false;
+      const getBtn = document.getElementById("getBtn");
+      getBtn.disabled = false;
+      getBtn.innerHTML = "🔑 ค้นหาคีย์ / FIND KEY";
+      const statusLog = document.getElementById("statusLog");
+      statusLog.style.display = "none";
+      statusLog.className = "status-log";
+      statusLog.textContent = "";
+      document.getElementById("statusBadge").innerHTML = "รอลิงก์ /<br>READY";
+      const statusDot = document.getElementById("statusDot");
+      statusDot.style.background = "#38bdf8";
+      statusDot.style.boxShadow = "0 0 10px #38bdf8";
+    }
+
+    bindBotButtons();
+    initBotCodeBox();
+  </script>
+</body>
+</html>
